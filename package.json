@@ -1,0 +1,24 @@
+{
+  "name": "dsh-prompt-enhancer",
+  "version": "0.1.0",
+  "description": "提示词增强：在会话输入框提供开关，开启后发送前自动将用户提示词补全为结构化提示词（LLM 改写 + 确定性模板兜底），保留并附上用户原始输入。",
+  "type": "module",
+  "icon": "✨",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
